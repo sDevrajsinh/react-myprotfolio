@@ -1,0 +1,178 @@
+// Footer.scss
+
+// CSS Custom Properties for theming
+:root {
+    --footer-bg-color: #f8f9fa;
+    --footer-text-color: #6c757d;
+    --footer-border-color: rgba(108, 117, 125, 0.1);
+    --footer-link-color: #007bff;
+    --footer-link-hover-color: #0056b3;
+    --footer-transition: all 0.3s ease;
+}
+
+.footer {
+    color: var(--footer-text-color);
+    background-color: var(--footer-bg-color);
+    font-size: 14px;
+    padding: 40px 0;
+    position: relative;
+    border-top: 1px solid var(--footer-border-color);
+    transition: var(--footer-transition);
+
+    // Smooth animation on mount
+    &.fade-in {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    .copyright {
+        margin-bottom: 8px;
+
+        p {
+            margin-bottom: 0;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .copyright-text {
+            opacity: 0.8;
+            font-size: 13px;
+        }
+
+        .sitename {
+            color: var(--footer-link-color);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--footer-transition);
+
+            &:hover {
+                color: var(--footer-link-hover-color);
+            }
+        }
+
+        .rights-text {
+            opacity: 0.7;
+            font-size: 13px;
+        }
+    }
+
+    .credits {
+        margin-top: 8px;
+
+        .credits-text {
+            font-size: 12px;
+            text-align: center;
+            margin: 0;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .credit-link {
+            color: var(--footer-link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--footer-transition);
+            position: relative;
+
+            &:hover {
+                color: var(--footer-link-hover-color);
+                text-decoration: none;
+            }
+
+            &:focus {
+                outline: 2px solid var(--footer-link-color);
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+
+            // Subtle underline animation
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -1px;
+                left: 0;
+                width: 0;
+                height: 1px;
+                background-color: currentColor;
+                transition: width 0.3s ease;
+            }
+
+            &:hover::after {
+                width: 100%;
+            }
+        }
+    }
+
+    // Dark mode support
+    @media (prefers-color-scheme: dark) {
+        --footer-bg-color: #1a1a1a;
+        --footer-text-color: #e0e0e0;
+        --footer-border-color: rgba(255, 255, 255, 0.1);
+        --footer-link-color: #4dabf7;
+        --footer-link-hover-color: #74c0fc;
+    }
+
+    // Responsive design
+    @media (max-width: 768px) {
+        padding: 30px 0;
+        font-size: 13px;
+
+        .credits .credits-text {
+            font-size: 11px;
+        }
+
+        .copyright .sitename {
+            display: block;
+            margin: 4px 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: 25px 0;
+
+        .credits .credit-link {
+            display: inline-block;
+            margin: 2px 4px;
+        }
+    }
+}
+
+// Keyframe animations
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Utility classes (if not using Bootstrap)
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @media (max-width: 768px) {
+        padding: 0 15px;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.position-relative {
+    position: relative;
+}
+
+.px-1 {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+}
+
+.light-background {
+    background-color: var(--footer-bg-color);
+}
